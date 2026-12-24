@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c2c">
+
+  <title>Ma Gandamar Soe | Professional Portfolio</title>
+  <meta name="description" content="Professional portfolio of Ma Gandamar Soe, an experienced Supervisor specializing in logistics, administration, team leadership and operations management.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --navy: #101c2c;
+      --navy-soft: #233750;
+      --gold: #c9a96e;
+      --gold-light: #e4cc9d;
+      --cream: #f7f5f0;
+      --white: #ffffff;
+      --text: #293647;
+      --muted: #6c7785;
+      --border: #e8e5de;
+      --nav-h: 78px;
+      --shadow: 0 18px 45px rgba(16, 28, 44, 0.14);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    section[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
+
+    .container { width: min(1140px, 90%); margin: auto; }
+    .section { padding: 90px 0; }
+    .section-heading { margin-bottom: 50px; text-align: center; }
+    .section-label {
+      color: #a17e42; font-size: 12px; font-weight: 800;
+      letter-spacing: 3px; text-transform: uppercase; display: inline-block; margin-bottom: 10px;
+    }
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 4.5vw, 42px); color: var(--navy); line-height: 1.22;
+    }
+    .gold-line { display: block; width: 56px; height: 3px; background: var(--gold); margin: 18px auto 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 24px; border-radius: 4px; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.4px; transition: 0.25s ease; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(255,255,255,0.45); color: var(--white); background: transparent; }
+    .btn-outline:hover { background: var(--white); color: var(--navy); transform: translateY(-2px); }
+    .btn-dark-outline { border-color: var(--navy); color: var(--navy); background: transparent; }
+    .btn-dark-outline:hover { background: var(--navy); color: var(--white); transform: translateY(-2px); }
+
+    /* Navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: rgba(16, 28, 44, 0.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-container {
+      width: min(1180px, 92%); height: var(--nav-h); margin: auto;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-family: 'Playfair Display', serif; color: var(--white); font-size: 23px; font-weight: 700; }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      color: #d5dbe3; font-size: 12px; font-weight: 600; padding: 6px 0;
+      position: relative; transition: color 0.25s ease;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+      background: var(--gold); transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+    .nav-contact {
+      padding: 9px 16px !important; border: 1px solid var(--gold);
+      color: var(--gold-light) !important; border-radius: 4px;
+    }
+    .nav-contact::after { display: none !important; }
+    .nav-contact:hover, .nav-contact.active { background: var(--gold); color: var(--navy) !important; }
+    .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 22px; cursor: pointer; padding: 6px; }
+
+    /* Hero */
+    .hero {
+      min-height: 680px;
+      padding: calc(var(--nav-h) + 56px) 0 76px;
+      display: flex; align-items: center;
+      background:
+        radial-gradient(circle at 82% 35%, rgba(201,169,110,0.16), transparent 34%),
+        linear-gradient(125deg, #101c2c 0%, #172940 60%, #20344c 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr minmax(260px, 340px);
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-small { color: var(--gold-light); text-transform: uppercase; letter-spacing: 4px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+    .hero h1 { font-family: 'Playfair Display', serif; color: var(--white); font-size: clamp(38px, 6vw, 66px); line-height: 1.1; margin-bottom: 14px; }
+    .hero h1 span { color: var(--gold-light); }
+    .hero-role { color: #e2e7ed; font-size: clamp(16px, 2vw, 19px); font-weight: 500; margin-bottom: 16px; }
+    .hero-description { max-width: 620px; color: #c0cad6; font-size: 15px; line-height: 1.85; margin-bottom: 30px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-bottom {
+      display: flex; flex-wrap: wrap; gap: 36px; margin-top: 48px; padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .hero-stat h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold-light); line-height: 1.1; }
+    .hero-stat p { color: #b9c3cf; font-size: 11px; letter-spacing: 1.3px; text-transform: uppercase; margin-top: 4px; }
+
+    /* Single Photo Frame */
+    .hero-photo-wrap {
+      width: 100%;
+      max-width: 340px;
+      margin-left: auto;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(201,169,110,0.45);
+      background: rgba(255,255,255,0.04);
+      box-shadow: var(--shadow);
+    }
+    .hero-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--navy-soft);
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* About */
+    .about { background: var(--cream); }
+    .about-single { max-width: 860px; margin: auto; text-align: center; }
+    .about-single h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.8vw, 38px); color: var(--navy); margin-bottom: 16px; line-height: 1.25; }
+    .about-single p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .about-highlights {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px; margin-top: 28px; text-align: left;
+    }
+    .highlight-item {
+      display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--navy);
+      background: var(--white); padding: 14px 16px; border-radius: 5px; border: 1px solid var(--border);
+    }
+    .highlight-item i { color: var(--gold); font-size: 15px; }
+
+    /* Timeline */
+    .timeline { max-width: 920px; margin: auto; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 9px; top: 12px; bottom: 12px; width: 2px; background: #e3dac8; }
+    .timeline-item { position: relative; padding-left: 46px; margin-bottom: 28px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute; left: 0; top: 22px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--gold); border: 4px solid #f4ecdc;
+    }
+    .experience-card {
+      padding: 24px 28px; background: var(--white); border: 1px solid var(--border);
+      border-radius: 6px; box-shadow: 0 8px 24px rgba(16, 28, 44, 0.04);
+    }
+    .experience-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
+    .experience-top h3 { font-size: 18px; color: var(--navy); }
+    .company { color: #a17e42; font-size: 13px; font-weight: 700; margin-top: 4px; }
+    .date { white-space: nowrap; color: var(--navy); background: #f5f0e6; padding: 6px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .experience-card li { position: relative; padding-left: 18px; margin-bottom: 7px; color: var(--muted); font-size: 14px; }
+    .experience-card li::before { content: "›"; position: absolute; left: 2px; color: var(--gold); font-size: 18px; font-weight: 700; top: -3px; }
+
+    /* Education & Skills */
+    .education { background: var(--cream); }
+    .education-grid, .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .education-card, .skill-card {
+      background: var(--white); padding: 26px; border: 1px solid var(--border);
+      border-radius: 6px; box-shadow: 0 8px 24px rgba(16, 28, 44, 0.04);
+    }
+    .education-card { display: flex; gap: 18px; align-items: flex-start; }
+    .education-card h3, .skill-card h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+    .education-card p { font-size: 14px; color: var(--muted); }
+    .education-icon {
+      width: 50px; height: 50px; flex-shrink: 0; background: var(--navy);
+      color: var(--gold-light); display: flex; align-items: center; justify-content: center;
+      border-radius: 5px; font-size: 18px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .skill-tags span {
+      padding: 8px 13px; background: #f5f3ee; color: var(--navy);
+      font-size: 12px; font-weight: 600; border-radius: 4px; border: 1px solid #e7e2d7;
+    }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+    .contact-details { margin-top: 18px; display: grid; gap: 12px; }
+    .contact-row { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    .contact-row i { color: #a17e42; width: 18px; text-align: center; }
+    .contact-actions { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-panel {
+      background: var(--white); padding: 28px; border-radius: 6px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 11px 13px; border: 1px solid #d8d3c8; border-radius: 4px;
+      font-family: inherit; font-size: 14px; color: var(--text); background: #fcfbf9;
+    }
+
+    footer { background: #0b1522; padding: 26px 0; color: #aeb8c4; text-align: center; font-size: 12px; }
+
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-photo-wrap { max-width: 260px; margin: 0 auto; order: -1; }
+      .hero-description { margin-left: auto; margin-right: auto; }
+      .hero-buttons, .hero-bottom, .contact-actions { justify-content: center; }
+    }
+
+    @media (max-width: 820px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: var(--nav-h); left: 0; width: 100%;
+        background: var(--navy); flex-direction: column; align-items: stretch;
+        padding: 18px 24px 24px; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .nav-links.show { display: flex; }
+      .nav-links a { padding: 8px 0; font-size: 14px; }
+      .nav-contact { text-align: center; margin-top: 4px; }
+      .about-highlights, .education-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; }
+      .experience-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">G<span>.</span> SOE</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact" class="nav-contact">Contact Me</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-small">Professional Portfolio</p>
+        <h1>Ma Gandamar<br><span>Soe.</span></h1>
+        <p class="hero-role">Supervisor | Logistics | Administration | Operations</p>
+        <p class="hero-description">
+          Highly experienced administrative and logistics professional with over 11 years of hands-on expertise in logistics coordination, inventory management, marketing administration, and team supervision across private and non-profit sectors.
+        </p>
+        <div class="hero-buttons">
+          <a href="#experience" class="btn btn-gold">Explore My Experience <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="resume.pdf" download="Ma_Gandamar_Soe_CV.pdf" class="btn btn-outline">Download CV <i class="fa-solid fa-file-arrow-down"></i></a>
+          <a href="#contact" class="btn btn-outline">Contact Me <i class="fa-regular fa-envelope"></i></a>
+        </div>
+        <div class="hero-bottom">
+          <div class="hero-stat"><h3>11+</h3><p>Years of Experience</p></div>
+          <div class="hero-stat"><h3>5+</h3><p>Organizations</p></div>
+          <div class="hero-stat"><h3>B.A.</h3><p>Economics &amp; English Dip.</p></div>
+        </div>
+      </div>
+
+      <!-- ပုံတစ်နေရာတည်း (GitHub root ထဲမှာ profile.jpg နာမည်နဲ့ တွဲတင်ပါ) -->
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-frame">
+          <img src="gancv.jpg" alt="Ma Gandamar Soe" class="hero-photo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="container about-single reveal">
+      <span class="section-label">About Me</span>
+      <h2>A Professional Approach to Leadership &amp; Operations</h2>
+      <p>Demonstrated ability to manage complex supply chain operations and support organizational functions in both private and non-profit sectors. Proficient in Microsoft Office Suite and Adobe PageMaker, holding a B.A. in Economics and a Diploma in English.</p>
+      <div class="about-highlights">
+        <div class="highlight-item"><i class="fa-solid fa-check-circle"></i><span>Logistics &amp; Inventory Control</span></div>
+        <div class="highlight-item"><i class="fa-solid fa-check-circle"></i><span>Team Supervision &amp; Reporting</span></div>
+        <div class="highlight-item"><i class="fa-solid fa-check-circle"></i><span>Marketing &amp; Office Admin</span></div>
+        <div class="highlight-item"><i class="fa-solid fa-check-circle"></i><span>Expected Salary: Negotiable</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="section-label">Career Journey</span>
+        <h2>Work Experience</h2>
+        <span class="gold-line"></span>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="experience-card">
+            <div class="experience-top">
+              <div><h3>Corporate Sales Supervisor</h3><p class="company">Capital Taiyo Life Insurance</p></div>
+              <span class="date">Jun 2026 – Jan 2027</span>
+            </div>
+            <ul>
+              <li>Conducted daily follow-ups with insured bus terminals to record vehicle numbers and passenger counts.</li>
+              <li>Issued periodic invoices, collected premiums, reconciled records, and remitted cash to finance.</li>
+              <li>Supervised team members, handled accident insurance claims, and ensured SOP compliance.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="experience-card">
+            <div class="experience-top">
+              <div><h3>Logistic Supervisor</h3><p class="company">Japfa Comfeed Myanmar Pte. Ltd.</p></div>
+              <span class="date">Dec 2022 – May 2025</span>
+            </div>
+            <ul>
+              <li>Supervised transportation, warehousing, ERP inventory records, and 3PL/transporter coordination.</li>
+              <li>Trained logistics staff, reported cost control and fulfillment to management, and managed documentation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="experience-card">
+            <div class="experience-top">
+              <div><h3>Trainer</h3><p class="company">Center For Diversity and National Harmony (CDNH)</p></div>
+              <span class="date">Feb 2022 – Mar 2022</span>
+            </div>
+            <ul>
+              <li>Conducted basic computer literacy training across townships in Rakhine State.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="experience-card">
+            <div class="experience-top">
+              <div><h3>Irrigation Office Sale Operator Admin</h3><p class="company">Proximity Design.org</p></div>
+              <span class="date">Jun 2021 – Dec 2021</span>
+            </div>
+            <ul>
+              <li>Handled sales data entry for irrigation office operations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="experience-card">
+            <div class="experience-top">
+              <div><h3>Logistic Admin</h3><p class="company">Contract Growing Farm</p></div>
+              <span class="date">Mar 2021 – May 2021</span>
+            </div>
+            <ul>
+              <li>Processed purchase requests and GRNs using Tally ERP, entered sales data, and coordinated farm documents.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="timeline-dot"></span>
+          <div class="experience-card">
+            <div class="experience-top">
+              <div><h3>Marketing Admin</h3><p class="company">Japfa Comfeed Myanmar Pte. Ltd.</p></div>
+              <span class="date">Feb 2014 – Mar 2021</span>
+            </div>
+            <ul>
+              <li>Recorded and updated poultry sales data and handled debt collection and payment tracking.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section education" id="education">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="section-label">Academic Background</span>
+        <h2>Education &amp; Qualifications</h2>
+        <span class="gold-line"></span>
+      </div>
+      <div class="education-grid">
+        <div class="education-card reveal">
+          <div class="education-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <h3>B.A. (Economics)</h3>
+            <p>Dagon University, Myanmar (2009–2013)</p>
+          </div>
+        </div>
+        <div class="education-card reveal">
+          <div class="education-icon"><i class="fa-solid fa-certificate"></i></div>
+          <div>
+            <h3>Other Qualifications</h3>
+            <p>Diploma in English (UFL Myanmar), LCCI Level I &amp; II (Studied), Microsoft Office Suite, Adobe PageMaker, Windows 2013.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="section-label">Capabilities</span>
+        <h2>Core Skills</h2>
+        <span class="gold-line"></span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3>Technical Skills</h3>
+          <div class="skill-tags">
+            <span>Microsoft Office Suite</span><span>Adobe PageMaker</span><span>Inventory &amp; Logistics Systems</span>
+            <span>ERP Systems &amp; Tally</span><span>Agriculture Industry</span><span>Computer Literacy</span>
+            <span>Windows 2013</span><span>Basic Accounting (LCCI I–II)</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Soft Skills</h3>
+          <div class="skill-tags">
+            <span>Organizational Skills</span><span>Time Management</span><span>Team Leadership</span>
+            <span>Communication &amp; Negotiation</span><span>Attention to Detail</span><span>Problem Solving</span><span>Adaptability</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="contact">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="section-label">Get In Touch</span>
+        <h2>Contact Me</h2>
+        <p>Available for Supervisor, Logistics, and Operations roles.</p>
+        <div class="contact-details">
+          <div class="contact-row"><i class="fa-regular fa-envelope"></i><a href="mailto:gandamarsoe99@gmail.com">gandamarsoe99@gmail.com</a></div>
+          <div class="contact-row"><i class="fa-solid fa-phone"></i><a href="tel:+959883314499">+959883314499</a></div>
+          <div class="contact-row"><i class="fa-solid fa-location-dot"></i><span>Yangon, Myanmar</span></div>
+        </div>
+        <div class="contact-actions">
+          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-dark-outline">
+            <i class="fa-regular fa-file-pdf"></i> View CV (PDF)
+          </a>
+          <a href="resume.pdf" download="Ma_Gandamar_Soe_CV.pdf" class="btn btn-gold">
+            <i class="fa-solid fa-download"></i> Download CV
+          </a>
+        </div>
+      </div>
+      <form class="contact-panel reveal" id="contactForm">
+        <div class="form-group">
+          <label for="senderName">Your Name</label>
+          <input id="senderName" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="senderMessage">Message</label>
+          <textarea id="senderMessage" rows="4" placeholder="Write your message..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">
+          <i class="fa-regular fa-paper-plane"></i> Send Email to gandamarsoe99@gmail.com
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Ma Gandamar Soe — Portfolio</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const links = Array.from(navLinks.querySelectorAll('a[href^="#"]'));
+    const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('show');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    function updateActiveLink() {
+      const offset = 110;
+      let currentId = sections[0]?.id || 'home';
+      for (const sec of sections) {
+        if (window.scrollY + offset >= sec.offsetTop) currentId = sec.id;
+      }
+      links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`));
+    }
+
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    updateActiveLink();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('senderName').value.trim());
+      const body = encodeURIComponent(document.getElementById('senderMessage').value.trim());
+      window.location.href = `mailto:gandamarsoe99@gmail.com?subject=Portfolio%20Inquiry%20from%20${name}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
